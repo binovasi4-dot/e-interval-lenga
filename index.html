@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#14532d" />
+  <title>e-Interval Ladang | FPMSB Lenga</title>
+  <style>
+    :root {
+      --palm-dark: #14532d;
+      --palm-primary: #166534;
+      --palm-light: #dcfce7;
+      --harvest-accent: #d97706;
+      --harvest-bg: #fef3c7;
+      --fert-accent: #0284c7;
+      --fert-bg: #e0f2fe;
+      --weed-accent: #65a30d;
+      --weed-bg: #ecfccb;
+      --bg-page: #f4f6f4;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg-page); color: var(--text-main); padding-bottom: 80px; }
+
+    /* Header Tema Sawit */
+    header {
+      background: linear-gradient(135deg, #052e16 0%, #166534 65%, #ca8a04 100%);
+      color: white;
+      padding: 16px 16px 20px;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .estate-badge { background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.4px; }
+    .sync-status { font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 600; }
+    .status-online { background: #22c55e; color: #052e16; }
+    .status-offline { background: #ef4444; color: white; }
+    header h1 { margin: 8px 0 2px; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    header p { margin: 0; font-size: 12px; opacity: 0.9; }
+
+    /* Navigasi Utama */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px 12px;
+      background: white;
+      margin: -12px 12px 14px;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+    .nav-btn span.icon { font-size: 18px; }
+    .nav-btn.active { background: var(--palm-light); color: var(--palm-dark); }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 12px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Kad & Tipografi */
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      border: 1px solid var(--border-color);
+    }
+    .card-title { font-size: 15px; font-weight: 800; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Tema Pecahan Kerja */
+    .theme-harvest { border-top: 4px solid var(--harvest-accent); }
+    .theme-harvest .work-badge { background: var(--harvest-bg); color: #92400e; }
+
+    .theme-fert { border-top: 4px solid var(--fert-accent); }
+    .theme-fert .work-badge { background: var(--fert-bg); color: #075985; }
+
+    .theme-weed { border-top: 4px solid var(--weed-accent); }
+    .theme-weed .work-badge { background: var(--weed-bg); color: #3f6212; }
+
+    .work-badge { padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+
+    /* Lencana Status & PIN */
+    .status-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .st-pending { background: #fef3c7; color: #92400e; }
+    .st-fs-verified { background: #dbeafe; color: #1e40af; }
+    .st-boss-approved { background: #dcfce7; color: #166534; }
+
+    .lock-banner {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .approval-item {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+    .approval-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .approval-meta { font-size: 12px; color: #374151; margin-bottom: 8px; }
+    .approval-note-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .approval-note-row input { flex: 1; min-width: 180px; padding: 8px 10px; font-size: 12px; }
+
+    /* Sub-tab Borang Mandur */
+    .work-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .work-tab {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: white;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .work-tab.active-harvest { border-color: var(--harvest-accent); background: var(--harvest-bg); color: #92400e; }
+    .work-tab.active-fert { border-color: var(--fert-accent); background: var(--fert-bg); color: #075985; }
+    .work-tab.active-weed { border-color: var(--weed-accent); background: var(--weed-bg); color: #3f6212; }
+
+    /* Elemen Borang */
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media(min-width: 640px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #374151; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--palm-primary); box-shadow: 0 0 0 3px rgba(22,101,52,0.12); }
+
+    .info-pill {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #334155;
+      margin-top: 6px;
+    }
+
+    /* Butang Tindakan */
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .btn {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 12px; }
+    .btn-draft { background: #e5e7eb; color: #1f2937; }
+    .btn-submit { background: var(--palm-primary); color: white; }
+    .btn-verify { background: #1d4ed8; color: white; }
+    .btn-approve { background: #15803d; color: white; }
+    .btn-lock { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-harvest { background: var(--harvest-accent); color: white; }
+    .btn-fert { background: var(--fert-accent); color: white; }
+    .btn-weed { background: var(--weed-accent); color: white; }
+    .btn-print { background: #1e293b; color: white; width: 100%; }
+
+    /* Jadual Dashboard & Rumusan */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 8px; border-bottom: 1px solid var(--border-color); text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; white-space: nowrap; }
+    td.num, th.num { text-align: right; }
+
+    .progress-bar { width: 100%; height: 8px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .progress-fill { height: 100%; background: var(--palm-primary); border-radius: 99px; }
+
+    /* Pratonton Gambar Peta */
+    .map-preview { max-width: 100%; max-height: 180px; border-radius: 8px; margin-top: 8px; border: 1px solid #cbd5e1; display: none; }
+    .thumb-map { width: 52px; height: 38px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; cursor: pointer; }
+
+    /* Senarai Draf Offline */
+    .draft-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    /* Mod Cetak Fail Pejabat */
+    @media print {
+      body { background: white; padding: 0; }
+      header, .nav-tabs, .no-print { display: none !important; }
+      .section { display: none !important; }
+      #sec-rumusan { display: block !important; }
+      .card { box-shadow: none; border: 1px solid #000; page-break-inside: avoid; }
+      .print-header { display: block !important; text-align: center; margin-bottom: 16px; border-bottom: 2px solid #000; padding-bottom: 8px; }
+    }
+    .print-header { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <span class="estate-badge">FPMSB LENGA • 1,006.37 HEKTAR</span>
+    <span id="netStatus" class="sync-status status-online">● Dalam Talian</span>
+  </div>
+  <h1>e-Interval Ladang Kelapa Sawit</h1>
+  <p>Pemantauan Penuaian, Pembajaan & Merumput Masa Nyata</p>
+</header>
+
+<nav class="nav-tabs">
+  <button class="nav-btn active" onclick="switchTab('dashboard', this)">
+    <span class="icon">📊</span>Dashboard
+  </button>
+  <button class="nav-btn" onclick="switchTab('mandur', this)">
+    <span class="icon">📝</span>Isi Laporan
+  </button>
+  <button class="nav-btn" onclick="switchTab('draf', this)">
+    <span class="icon">💾</span>Draf (<span id="draftCount">0</span>)
+  </button>
+  <button class="nav-btn" onclick="switchTab('rumusan', this)">
+    <span class="icon">🖨️</span>Rumusan Fail
+  </button>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== 1. DASHBOARD FS & SEMAKAN BOS ==================== -->
+  <section id="sec-dashboard" class="section active">
+
+    <!-- Pemilih Mod Semakan (FS vs Bos) + Kawalan PIN -->
+    <div class="card">
+      <div class="card-title">
+        <span>🛡️ Pengesahan Field Supervisor (FS) & Semakan Bos</span>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <select id="reviewerRole" style="width:auto; padding:6px 10px; font-size:12px; font-weight:700;" onchange="handleRoleChange()">
+            <option value="ALL">Lihat Semua Status (Tontonan)</option>
+            <option value="FS">Mod Field Supervisor (Perlu PIN FS)</option>
+            <option value="BOSS">Mod Bos (Perlu PIN Bos)</option>
+          </select>
+          <button id="btnLockSession" class="btn btn-lock btn-sm" style="display:none;" onclick="lockPrivilegedRole()">🔒 Kunci Mod</button>
+        </div>
+      </div>
+
+      <div id="roleAccessBanner" class="lock-banner">
+        <span id="roleAccessText">Mod semasa: <strong>Tontonan Awam</strong>. Pilih Mod FS atau Mod Bos untuk pengesahan/kelulusan ber-PIN.</span>
+        <button id="btnUnlockTrigger" class="btn btn-submit btn-sm" onclick="promptPinForCurrentOrSelect()">🔑 Masukkan PIN</button>
+      </div>
+
+      <div id="approvalSummaryBar" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;"></div>
+      <div id="approvalQueueList"></div>
+    </div>
+
+    <!-- Panel Tetapan Target FS (Dilindungi PIN FS) -->
+    <div class="card">
+      <div class="card-title">
+        <span>🎯 Tetapan Target Hasil FS (Diselaraskan ke Semua Telefon)</span>
+        <button class="btn btn-submit btn-sm" onclick="toggleTargetForm()">🔑 Ubah Target</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:0;">
+        Isi anggaran target hasil dan purata berat tandan (BJR) di bawah. Sebarang perubahan akan dikemas kini terus ke pelayan utama tanpa mengubah rekod mandur.
+      </p>
+
+      <div id="targetFormBox" style="display:none; border-top:1px solid var(--border-color); padding-top:12px;">
+        <div class="form-grid form-grid-2" style="margin-bottom:10px;">
+          <div>
+            <label>Bulan Pemantauan</label>
+            <input type="month" id="fsMonth" />
+          </div>
+          <div>
+            <label>Purata Berat Tandan / BJR (kg) - Untuk Kiraan Tan</label>
+            <input type="number" step="0.1" id="fsBjr" placeholder="Contoh: 18.5" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Peringkat (Luas Tuai)</th>
+                <th>Target Tahunan (Tan/Hek)</th>
+                <th>Target Bulanan (Tan/Hek)</th>
+                <th>Target Harian (Matrik Tan)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Peringkat 1</strong> (402.10 Ha)</td>
+                <td><input type="number" step="0.01" id="t_yr_P1" placeholder="0.00" /></td>
+                <td><input type="number" step="0.01" id="t_mo_P1" placeholder="0.00" /></td>
+                <td><input type="number" step="0.01" id="t_dy_P1" placeholder="0.00" /></td>
+              </tr>
+              <tr>
+                <td><strong>Peringkat 2</strong> (246.56 Ha)</td>
+                <td><input type="number" step="0.01" id="t_yr_P2" placeholder="0.00" /></td>
+                <td><input type="number" step="0.01" id="t_mo_P2" placeholder="0.00" /></td>
+                <td><input type="number" step="0.01" id="t_dy_P2" placeholder="0.00" /></td>
+              </tr>
+              <tr>
+                <td><strong>Peringkat 3</strong> (77.76 Ha)</td>
+                <td><input type="number" step="0.01" id="t_yr_P3" placeholder="0.00" /></td>
+                <td><input type="number" step="0.01" id="t_mo_P3" placeholder="0.00" /></td>
+                <td><input type="number" step="0.01" id="t_dy_P3" placeholder="0.00" /></td>
+              </tr>
+              <tr>
+                <td><strong>Peringkat 02F</strong> (145.37 Ha)</td>
+                <td><input type="number" step="0.01" id="t_yr_02F" placeholder="0.00" /></td>
+                <td><input type="number" step="0.01" id="t_mo_02F" placeholder="0.00" /></td>
+                <td><input type="number" step="0.01" id="t_dy_02F" placeholder="0.00" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn btn-submit" style="width:100%; margin-top:10px;" onclick="saveFsTargets()">Simpan & Selaraskan Target FS</button>
+      </div>
+    </div>
+
+    <!-- Jadual Prestasi Hasil Mengikut Peringkat -->
+    <div class="card">
+      <div class="card-title">
+        <span>📈 Target vs Pencapaian Hasil Mengikut Peringkat</span>
+        <input type="date" id="dashFilterDate" style="width:auto; padding:4px 8px; font-size:12px;" onchange="renderDashboard()" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Peringkat & Mandur</th>
+              <th class="num">Tahunan<br>(Capai/Target T/Ha)</th>
+              <th class="num">Bulanan<br>(Capai/Target T/Ha)</th>
+              <th class="num">Harian<br>(Capai/Target MT)</th>
+              <th class="num">Hasil Bulan<br>(MT)</th>
+              <th class="num">% Capai<br>(Bulanan)</th>
+            </tr>
+          </thead>
+          <tbody id="dashboardTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Ringkasan Operasi Pembajaan & Merumput -->
+    <div class="card">
+      <div class="card-title"><span>🌱 Status Terkini Pembajaan & Merumput</span></div>
+      <div id="opsSummaryCards" class="form-grid form-grid-2"></div>
+    </div>
+
+  </section>
+
+  <!-- ==================== 2. BORANG LAPORAN MANDUR ==================== -->
+  <section id="sec-mandur" class="section">
+
+    <div class="card">
+      <div class="card-title"><span>👷 Pengenalan Mandur & Tarikh</span></div>
+      <div class="form-grid form-grid-2">
+        <div>
+          <label>Nama Mandur Bertugas</label>
+          <select id="mandurSelect" onchange="updatePeringkatOptions()">
+            <option value="Mandur Haludin">Mandur Haludin (Peringkat 1B & 3A)</option>
+            <option value="Mandur Hafiz">Mandur Hafiz (Peringkat 2)</option>
+            <option value="Mandur Fauzi">Mandur Fauzi (Peringkat 1A & 3B)</option>
+            <option value="Mandur Fadzli">Mandur Fadzli (Peringkat 02F)</option>
+          </select>
+        </div>
+        <div>
+          <label>Tarikh Laporan</label>
+          <input type="date" id="reportDate" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Pemilih Jenis Kerja dengan Tema Tersendiri -->
+    <div class="work-selector">
+      <button type="button" id="tab-harvest" class="work-tab active-harvest" onclick="selectWorkType('harvest')">
+        🌴 Penuaian
+      </button>
+      <button type="button" id="tab-fert" class="work-tab" onclick="selectWorkType('fert')">
+        🧪 Pembajaan
+      </button>
+      <button type="button" id="tab-weed" class="work-tab" onclick="selectWorkType('weed')">
+        🌿 Merumput
+      </button>
+    </div>
+
+    <!-- BORANG A: PENUAIAN -->
+    <form id="form-harvest" class="card theme-harvest" onsubmit="event.preventDefault(); handleReportSubmit('harvest', false);">
+      <div class="card-title">
+        <span>🌴 Laporan e-Interval Penuaian</span>
+        <span class="work-badge">PENUAIAN</span>
+      </div>
+
+      <div class="form-grid form-grid-2">
+        <div>
+          <label>Peringkat / Blok Kawasan</label>
+          <select id="h_peringkat" onchange="updateKumpulanOptions()"></select>
+          <div id="h_areaInfo" class="info-pill"></div>
+        </div>
+        <div>
+          <label>Kumpulan Penuai</label>
+          <select id="h_kumpulan"></select>
+        </div>
+        <div>
+          <label>Hari Penuaian (Pusingan / Hari Ke-)</label>
+          <input type="text" id="h_hari" placeholder="Contoh: Hari ke-12 / Pusingan 2" required />
+        </div>
+        <div>
+          <label>Jumlah Pekerja Hadir (Orang)</label>
+          <input type="number" id="h_pekerja" min="0" placeholder="0" required />
+        </div>
+        <div>
+          <label>Jumlah Tandan Dituai (Tandan)</label>
+          <input type="number" id="h_tandan" min="0" placeholder="0" required />
+        </div>
+        <div>
+          <label>Backlog di Ladang (Tandan / Blok)</label>
+          <input type="text" id="h_backlog" placeholder="Contoh: 0 / Blok B4 (120 tandan)" required />
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>Muat Naik Gambar Peta Kawasan Dituai</label>
+        <input type="file" accept="image/*" id="h_mapFile" onchange="previewImage(this, 'h_preview')" />
+        <img id="h_preview" class="map-preview" alt="Pratonton Peta Penuaian" />
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>Catatan Lapangan</label>
+        <textarea id="h_catatan" rows="2" placeholder="Contoh: Cuaca baik, lori angkut lancar..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-draft" onclick="handleReportSubmit('harvest', true)">💾 Simpan Draf (Offline)</button>
+        <button type="submit" class="btn btn-harvest">🚀 Hantar Terus ke FS</button>
+      </div>
+    </form>
+
+    <!-- BORANG B: PEMBAJAAN -->
+    <form id="form-fert" class="card theme-fert" style="display:none;" onsubmit="event.preventDefault(); handleReportSubmit('fert', false);">
+      <div class="card-title">
+        <span>🧪 Laporan e-Interval Pembajaan</span>
+        <span class="work-badge">PEMBAJAAN</span>
+      </div>
+
+      <div class="form-grid form-grid-2">
+        <div>
+          <label>Peringkat yang Ditabur</label>
+          <select id="f_peringkat"></select>
+        </div>
+        <div>
+          <label>Baja Pusingan (1 - 4)</label>
+          <select id="f_pusingan" required>
+            <option value="Pusingan 1">Pusingan 1</option>
+            <option value="Pusingan 2">Pusingan 2</option>
+            <option value="Pusingan 3">Pusingan 3</option>
+            <option value="Pusingan 4">Pusingan 4</option>
+          </select>
+        </div>
+        <div>
+          <label>Jumlah Pekerja Hadir (Orang)</label>
+          <input type="number" id="f_pekerja" min="0" placeholder="0" required />
+        </div>
+        <div>
+          <label>Jumlah Beg Baja Ditabur (Beg)</label>
+          <input type="number" id="f_beg" min="0" placeholder="0" required />
+        </div>
+        <div>
+          <label>Kualiti Penaburan</label>
+          <select id="f_kualiti" required>
+            <option value="Baik">Baik</option>
+            <option value="Kurang Baik">Kurang Baik</option>
+          </select>
+        </div>
+        <div>
+          <label>Kumpulan / Pasukan Berkaitan</label>
+          <select id="f_kumpulan"></select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>Muat Naik Gambar Peta Kawasan Ditabur</label>
+        <input type="file" accept="image/*" id="f_mapFile" onchange="previewImage(this, 'f_preview')" />
+        <img id="f_preview" class="map-preview" alt="Pratonton Peta Pembajaan" />
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>Catatan Pembajaan</label>
+        <textarea id="f_catatan" rows="2" placeholder="Contoh: Taburan rata ikut pokok, stok beg mencukupi..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-draft" onclick="handleReportSubmit('fert', true)">💾 Simpan Draf (Offline)</button>
+        <button type="submit" class="btn btn-fert">🚀 Hantar Terus ke FS</button>
+      </div>
+    </form>
+
+    <!-- BORANG C: MERUMPUT -->
+    <form id="form-weed" class="card theme-weed" style="display:none;" onsubmit="event.preventDefault(); handleReportSubmit('weed', false);">
+      <div class="card-title">
+        <span>🌿 Laporan e-Interval Merumput</span>
+        <span class="work-badge">MERUMPUT</span>
+      </div>
+
+      <div class="form-grid form-grid-2">
+        <div>
+          <label>Peringkat yang Diracun</label>
+          <select id="w_peringkat"></select>
+        </div>
+        <div>
+          <label>Merumput Pusingan (1 - 4)</label>
+          <select id="w_pusingan" required>
+            <option value="Pusingan 1">Pusingan 1</option>
+            <option value="Pusingan 2">Pusingan 2</option>
+            <option value="Pusingan 3">Pusingan 3</option>
+            <option value="Pusingan 4">Pusingan 4</option>
+          </select>
+        </div>
+        <div>
+          <label>Jumlah Pekerja Hadir (Orang)</label>
+          <input type="number" id="w_pekerja" min="0" placeholder="0" required />
+        </div>
+        <div>
+          <label>Kumpulan / Pasukan Berkaitan</label>
+          <select id="w_kumpulan"></select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>Muat Naik Gambar Peta Kawasan Diracun</label>
+        <input type="file" accept="image/*" id="w_mapFile" onchange="previewImage(this, 'w_preview')" />
+        <img id="w_preview" class="map-preview" alt="Pratonton Peta Merumput" />
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>Catatan Merumput</label>
+        <textarea id="w_catatan" rows="2" placeholder="Contoh: Lalang/anak kayu terkawal, semburan bersih..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-draft" onclick="handleReportSubmit('weed', true)">💾 Simpan Draf (Offline)</button>
+        <button type="submit" class="btn btn-weed">🚀 Hantar Terus ke FS</button>
+      </div>
+    </form>
+
+  </section>
+
+  <!-- ==================== 3. DRAF LUAR TALIAN ==================== -->
+  <section id="sec-draf" class="section">
+    <div class="card">
+      <div class="card-title">
+        <span>💾 Draf Tersimpan di Telefon (Tiada Internet)</span>
+        <button class="btn btn-submit btn-sm" onclick="syncAllDrafts()">☁️ Hantar Semua Draf</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:0;">
+        Laporan yang disimpan semasa tiada isyarat internet berada di sini. Tekan <strong>Hantar</strong> apabila kembali mendapat liputan rangkaian.
+      </p>
+      <div id="draftListContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. RUMUSAN CETAK FAIL PEJABAT ==================== -->
+  <section id="sec-rumusan" class="section">
+    <div class="print-header">
+      <h2 style="margin:0;">RUMUSAN e-INTERVAL LADANG • FPMSB LENGA</h2>
+      <p style="margin:4px 0 0; font-size:12px;">Jumlah Luas Ladang: 1,006.37 Hektar | Pecahan Mengikut Peringkat, Kerja & Kumpulan Penuai</p>
+    </div>
+
+    <div class="card no-print">
+      <div class="card-title"><span>🖨️ Tapis & Cetak Rumusan Fail</span></div>
+      <div class="form-grid form-grid-2" style="margin-bottom:10px;">
+        <div>
+          <label>Tapis Peringkat</label>
+          <select id="sumPeringkat" onchange="renderSummary()">
+            <option value="ALL">Semua Peringkat</option>
+            <option value="Peringkat 1">Peringkat 1</option>
+            <option value="Peringkat 1A">Peringkat 1A</option>
+            <option value="Peringkat 1B">Peringkat 1B</option>
+            <option value="Peringkat 2">Peringkat 2</option>
+            <option value="Peringkat 3">Peringkat 3</option>
+            <option value="Peringkat 3A">Peringkat 3A</option>
+            <option value="Peringkat 3B">Peringkat 3B</option>
+            <option value="Peringkat 02F">Peringkat 02F</option>
+          </select>
+        </div>
+        <div>
+          <label>Tapis Jenis Kerja</label>
+          <select id="sumKerja" onchange="renderSummary()">
+            <option value="ALL">Semua Kerja</option>
+            <option value="harvest">Penuaian</option>
+            <option value="fert">Pembajaan</option>
+            <option value="weed">Merumput</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-print" onclick="window.print()">🖨️ Cetak / Simpan PDF untuk Fail</button>
+    </div>
+
+    <div id="summaryGroupsContainer"></div>
+  </section>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    doc,
+    setDoc,
+    updateDoc,
+    onSnapshot,
+    query,
+    orderBy
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // Gantikan nilai ini dengan konfigurasi projek Firebase anda sendiri
+  const firebaseConfig = {
+    apiKey: "AIzaSyBlxGn3CYnXDbePH50ZTLIe2cKG37ZAuSc",
+    authDomain: "e-interval-fpmsb.firebaseapp.com",
+    projectId: "e-interval-fpmsb",
+    storageBucket: "e-interval-fpmsb.firebasestorage.app",
+    messagingSenderId: "186696516411",
+    appId: "1:186696516411:web:815bd61c41b8a848256d1e"
+  };
+
+  const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("AIzaSyBlxGn3CYnXDbePH50ZTLIe2cKG37ZAuSc");
+  let db = null;
+  if (isFirebaseConfigured) {
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+  }
+
+  // Konfigurasi PIN (tukar mengikut keselamatan yang anda mahukan)
+  const FS_PIN = "1234";
+  const BOSS_PIN = "9999";
+
+  // Kunci penyimpanan setempat (draf offline & sandaran cache)
+  const KEY_REPORTS = "einterval_reports_v1";
+  const KEY_DRAFTS = "einterval_drafts_v1";
+  const KEY_TARGETS = "einterval_targets_v1";
+
+  // Rujukan luas & kumpulan penuai mengikut peringkat
+  const AREA_INFO = {
+    "Peringkat 1": { harvestHa: 402.10, totalHa: 402.10, groups: ["Koperasi 1A", "Koperasi 1B", "Pagoh Maju", "Hira", "Mezalan"] },
+    "Peringkat 1A": { harvestHa: 402.10, totalHa: 402.10, groups: ["Koperasi 1A", "Koperasi 1B", "Pagoh Maju", "Hira", "Mezalan"] },
+    "Peringkat 1B": { harvestHa: 402.10, totalHa: 402.10, groups: ["Koperasi 1A", "Koperasi 1B", "Pagoh Maju", "Hira", "Mezalan"] },
+    "Peringkat 2": { harvestHa: 246.56, totalHa: 246.56, groups: ["Kumpulan Azmi", "Kumpulan Baljinder", "Kumpulan Meharban", "Kumpulan Pagoh Maju"] },
+    "Peringkat 3": { harvestHa: 77.76, totalHa: 153.15, groups: ["Kumpulan Maju Azra", "Kumpulan Pagoh Maju"] },
+    "Peringkat 3A": { harvestHa: 77.76, totalHa: 153.15, groups: ["Kumpulan Maju Azra", "Kumpulan Pagoh Maju"] },
+    "Peringkat 3B": { harvestHa: 77.76, totalHa: 153.15, groups: ["Kumpulan Maju Azra", "Kumpulan Pagoh Maju"] },
+    "Peringkat 02F": { harvestHa: 145.37, totalHa: 207.10, groups: ["Kumpulan Wira", "Kumpulan Sinar Moto"] }
+  };
+
+  const MANDUR_PERINGKAT = {
+    "Mandur Haludin": ["Peringkat 1B", "Peringkat 3A"],
+    "Mandur Hafiz": ["Peringkat 2"],
+    "Mandur Fauzi": ["Peringkat 1A", "Peringkat 3B"],
+    "Mandur Fadzli": ["Peringkat 02F"]
+  };
+
+  const BASE_PERINGKAT_KEYS = ["P1", "P2", "P3", "02F"];
+  const BASE_PERINGKAT_LABELS = {
+    P1: { name: "Peringkat 1", mandur: "Haludin (1B) / Fauzi (1A)", harvestHa: 402.10 },
+    P2: { name: "Peringkat 2", mandur: "Mandur Hafiz", harvestHa: 246.56 },
+    P3: { name: "Peringkat 3", mandur: "Haludin (3A) / Fauzi (3B)", harvestHa: 77.76 },
+    "02F": { name: "Peringkat 02F", mandur: "Mandur Fadzli", harvestHa: 145.37 }
+  };
+
+  let unlockedRole = null; // "FS" atau "BOSS" atau null
+  let cloudReports = [];
+  let cloudTargets = null;
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveJson(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+
+  function getActiveReports() {
+    return isFirebaseConfigured ? cloudReports : loadJson(KEY_REPORTS, []);
+  }
+
+  function getActiveTargets() {
+    if (isFirebaseConfigured && cloudTargets) return cloudTargets;
+    return loadJson(KEY_TARGETS, { month: "", bjr: 0, levels: {} });
+  }
+
+  function startFirestoreListeners() {
+    if (!isFirebaseConfigured || !db) return;
+
+    const qReports = query(collection(db, "einterval_reports"), orderBy("createdAtMs", "desc"));
+    onSnapshot(qReports, snap => {
+      cloudReports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      saveJson(KEY_REPORTS, cloudReports);
+      renderDashboard();
+      renderSummary();
+    }, err => {
+      console.error("Ralat Firestore reports:", err);
+    });
+
+    const targetRef = doc(db, "einterval_settings", "fs_targets");
+    onSnapshot(targetRef, snap => {
+      if (snap.exists()) {
+        cloudTargets = snap.data();
+        saveJson(KEY_TARGETS, cloudTargets);
+        renderDashboard();
+      }
+    }, err => {
+      console.error("Ralat Firestore targets:", err);
+    });
+  }
+
+  function updateNetworkBadge() {
+    const el = document.getElementById("netStatus");
+    const modeTag = isFirebaseConfigured ? "Firestore" : "Lokal";
+    if (navigator.onLine) {
+      el.textContent = `● Dalam Talian (${modeTag})`;
+      el.className = "sync-status status-online";
+    } else {
+      el.textContent = "○ Luar Talian (Draf)";
+      el.className = "sync-status status-offline";
+    }
+  }
+
+  function switchTab(tabName, btnEl) {
+    document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById("sec-" + tabName).classList.add("active");
+    if (btnEl) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
+    if (tabName === "dashboard") renderDashboard();
+    if (tabName === "draf") renderDrafts();
+    if (tabName === "rumusan") renderSummary();
+  }
+
+  function selectWorkType(type) {
+    ["harvest", "fert", "weed"].forEach(t => {
+      document.getElementById("form-" + t).style.display = (t === type) ? "block" : "none";
+      const tab = document.getElementById("tab-" + t);
+      tab.className = "work-tab" + (t === type ? ` active-${type}` : "");
+    });
+  }
+
+  function updatePeringkatOptions() {
+    const mandur = document.getElementById("mandurSelect").value;
+    const list = MANDUR_PERINGKAT[mandur] || Object.keys(AREA_INFO);
+    ["h_peringkat", "f_peringkat", "w_peringkat"].forEach(id => {
+      const sel = document.getElementById(id);
+      sel.innerHTML = list.map(p => `<option value="${p}">${p}</option>`).join("");
+    });
+    updateKumpulanOptions();
+  }
+
+  function updateKumpulanOptions() {
+    const p = document.getElementById("h_peringkat").value;
+    const info = AREA_INFO[p] || { harvestHa: 0, totalHa: 0, groups: [] };
+    document.getElementById("h_areaInfo").textContent =
+      `Luas Penuaian: ${info.harvestHa.toFixed(2)} Ha (Luas Rekod Peringkat: ${info.totalHa.toFixed(2)} Ha)`;
+
+    const groupOpts = info.groups.map(g => `<option value="${g}">${g}</option>`).join("");
+    document.getElementById("h_kumpulan").innerHTML = groupOpts;
+    document.getElementById("f_kumpulan").innerHTML = groupOpts;
+    document.getElementById("w_kumpulan").innerHTML = groupOpts;
+  }
+
+  function previewImage(input, imgId) {
+    const img = document.getElementById(imgId);
+    const file = input.files && input.files[0];
+    if (!file) {
+      img.style.display = "none";
+      img.src = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => {
+      img.src = e.target.result;
+      img.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function buildReportPayload(type) {
+    const mandur = document.getElementById("mandurSelect").value;
+    const date = document.getElementById("reportDate").value || new Date().toISOString().slice(0, 10);
+    const nowMs = Date.now();
+    const id = "REP-" + nowMs + "-" + Math.floor(Math.random() * 1000);
+
+    if (type === "harvest") {
+      const p = document.getElementById("h_peringkat").value;
+      const prev = document.getElementById("h_preview");
+      return {
+        id,
+        createdAtMs: nowMs,
+        type: "harvest",
+        mandur,
+        date,
+        peringkat: p,
+        kumpulan: document.getElementById("h_kumpulan").value,
+        hari: document.getElementById("h_hari").value.trim(),
+        pekerja: Number(document.getElementById("h_pekerja").value || 0),
+        tandan: Number(document.getElementById("h_tandan").value || 0),
+        backlog: document.getElementById("h_backlog").value.trim(),
+        catatan: document.getElementById("h_catatan").value.trim(),
+        mapImg: prev.style.display !== "none" ? prev.src : "",
+        status: "PENDING",
+        fsNote: "",
+        bossNote: ""
+      };
+    }
+
+    if (type === "fert") {
+      const p = document.getElementById("f_peringkat").value;
+      const prev = document.getElementById("f_preview");
+      return {
+        id,
+        createdAtMs: nowMs,
+        type: "fert",
+        mandur,
+        date,
+        peringkat: p,
+        kumpulan: document.getElementById("f_kumpulan").value,
+        pusingan: document.getElementById("f_pusingan").value,
+        pekerja: Number(document.getElementById("f_pekerja").value || 0),
+        beg: Number(document.getElementById("f_beg").value || 0),
+        kualiti: document.getElementById("f_kualiti").value,
+        catatan: document.getElementById("f_catatan").value.trim(),
+        mapImg: prev.style.display !== "none" ? prev.src : "",
+        status: "PENDING",
+        fsNote: "",
+        bossNote: ""
+      };
+    }
+
+    const p = document.getElementById("w_peringkat").value;
+    const prev = document.getElementById("w_preview");
+    return {
+      id,
+      createdAtMs: nowMs,
+      type: "weed",
+      mandur,
+      date,
+      peringkat: p,
+      kumpulan: document.getElementById("w_kumpulan").value,
+      pusingan: document.getElementById("w_pusingan").value,
+      pekerja: Number(document.getElementById("w_pekerja").value || 0),
+      catatan: document.getElementById("w_catatan").value.trim(),
+      mapImg: prev.style.display !== "none" ? prev.src : "",
+      status: "PENDING",
+      fsNote: "",
+      bossNote: ""
+    };
+  }
+
+  async function publishReportToStore(payload) {
+    if (isFirebaseConfigured && db && navigator.onLine) {
+      await setDoc(doc(db, "einterval_reports", payload.id), payload);
+      return "cloud";
+    }
+    const reports = loadJson(KEY_REPORTS, []);
+    reports.unshift(payload);
+    saveJson(KEY_REPORTS, reports);
+    if (!isFirebaseConfigured) {
+      cloudReports = reports;
+    }
+    return "local";
+  }
+
+  async function handleReportSubmit(type, isDraft) {
+    const payload = buildReportPayload(type);
+    if (isDraft) {
+      const drafts = loadJson(KEY_DRAFTS, []);
+      drafts.unshift(payload);
+      saveJson(KEY_DRAFTS, drafts);
+      updateDraftCount();
+      renderDrafts();
+      alert("Draf berjaya disimpan di telefon. Anda boleh menghantarnya apabila ada rangkaian internet.");
+      return;
+    }
+
+    try {
+      const mode = await publishReportToStore(payload);
+      resetForm(type);
+      renderDashboard();
+      renderSummary();
+      if (mode === "cloud") {
+        alert("Laporan berjaya dihantar ke Firebase & masuk terus ke Dashboard!");
+      } else {
+        alert("Laporan berjaya disimpan ke Dashboard (mod tempatan/luar talian).");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Gagal menghantar ke awan. Disimpan ke Draf supaya tidak hilang.");
+      const drafts = loadJson(KEY_DRAFTS, []);
+      drafts.unshift(payload);
+      saveJson(KEY_DRAFTS, drafts);
+      updateDraftCount();
+      renderDrafts();
+    }
+  }
+
+  function resetForm(type) {
+    const form = document.getElementById("form-" + type);
+    if (form) form.reset();
+    const prevMap = { harvest: "h_preview", fert: "f_preview", weed: "w_preview" };
+    const img = document.getElementById(prevMap[type]);
+    if (img) {
+      img.src = "";
+      img.style.display = "none";
+    }
+    updatePeringkatOptions();
+  }
+
+  function updateDraftCount() {
+    const drafts = loadJson(KEY_DRAFTS, []);
+    document.getElementById("draftCount").textContent = drafts.length;
+  }
+
+  function renderDrafts() {
+    const drafts = loadJson(KEY_DRAFTS, []);
+    const box = document.getElementById("draftListContainer");
+    if (!drafts.length) {
+      box.innerHTML = `<p style="font-size:12px; color:var(--text-muted);">Tiada draf tersimpan buat masa ini.</p>`;
+      return;
+    }
+    const labelMap = { harvest: "Penuaian", fert: "Pembajaan", weed: "Merumput" };
+    box.innerHTML = drafts.map((d, idx) => `
+      <div class="draft-item">
+        <div>
+          <strong>${labelMap[d.type]}</strong> • ${d.peringkat} • ${d.mandur}<br/>
+          <span style="color:var(--text-muted);">Tarikh: ${d.date} | Kumpulan: ${d.kumpulan}</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-submit btn-sm" onclick="sendSingleDraft(${idx})">Hantar</button>
+          <button class="btn btn-draft btn-sm" onclick="deleteDraft(${idx})">Padam</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function sendSingleDraft(idx) {
+    const drafts = loadJson(KEY_DRAFTS, []);
+    const item = drafts[idx];
+    if (!item) return;
+    await publishReportToStore(item);
+    drafts.splice(idx, 1);
+    saveJson(KEY_DRAFTS, drafts);
+    updateDraftCount();
+    renderDrafts();
+    renderDashboard();
+    renderSummary();
+    alert("Draf berjaya dihantar ke Dashboard.");
+  }
+
+  async function syncAllDrafts() {
+    const drafts = loadJson(KEY_DRAFTS, []);
+    if (!drafts.length) {
+      alert("Tiada draf untuk dihantar.");
+      return;
+    }
+    for (const item of drafts) {
+      await publishReportToStore(item);
+    }
+    saveJson(KEY_DRAFTS, []);
+    updateDraftCount();
+    renderDrafts();
+    renderDashboard();
+    renderSummary();
+    alert(`${drafts.length} draf berjaya dihantar ke Dashboard.`);
+  }
+
+  function deleteDraft(idx) {
+    const drafts = loadJson(KEY_DRAFTS, []);
+    drafts.splice(idx, 1);
+    saveJson(KEY_DRAFTS, drafts);
+    updateDraftCount();
+    renderDrafts();
+  }
+
+  // Kawalan PIN FS & Bos
+  function handleRoleChange() {
+    const role = document.getElementById("reviewerRole").value;
+    if (role === "FS" && unlockedRole !== "FS") {
+      document.getElementById("reviewerRole").value = unlockedRole || "ALL";
+      verifyPin("FS");
+      return;
+    }
+    if (role === "BOSS" && unlockedRole !== "BOSS") {
+      document.getElementById("reviewerRole").value = unlockedRole || "ALL";
+      verifyPin("BOSS");
+      return;
+    }
+    refreshRoleBanner();
+    renderApprovalQueue();
+  }
+
+  function promptPinForCurrentOrSelect() {
+    const sel = document.getElementById("reviewerRole").value;
+    if (sel === "FS" || sel === "BOSS") {
+      verifyPin(sel);
+    } else {
+      const choice = prompt("Pilih mod untuk dibuka PIN: taip FS atau BOS");
+      if (!choice) return;
+      const upper = choice.trim().toUpperCase();
+      if (upper === "FS" || upper === "BOS") verifyPin(upper);
+    }
+  }
+
+  function verifyPin(targetRole) {
+    const expected = targetRole === "FS" ? FS_PIN : BOSS_PIN;
+    const label = targetRole === "FS" ? "Field Supervisor (FS)" : "Bos";
+    const entered = prompt(`Masukkan PIN ${label}:`);
+    if (entered === null) return;
+    if (entered === expected) {
+      unlockedRole = targetRole;
+      document.getElementById("reviewerRole").value = targetRole;
+      refreshRoleBanner();
+      renderApprovalQueue();
+      alert(`Mod ${label} dibuka.`);
+    } else {
+      alert("PIN tidak tepat.");
+    }
+  }
+
+  function lockPrivilegedRole() {
+    unlockedRole = null;
+    document.getElementById("reviewerRole").value = "ALL";
+    document.getElementById("targetFormBox").style.display = "none";
+    refreshRoleBanner();
+    renderApprovalQueue();
+  }
+
+  function refreshRoleBanner() {
+    const bannerText = document.getElementById("roleAccessText");
+    const lockBtn = document.getElementById("btnLockSession");
+    const unlockBtn = document.getElementById("btnUnlockTrigger");
+
+    if (unlockedRole === "FS") {
+      bannerText.innerHTML = `Mod aktif: <strong>Field Supervisor (FS)</strong> — Boleh sahkan laporan (PENDING → FS_VERIFIED) dan ubah target hasil.`;
+      lockBtn.style.display = "inline-flex";
+      unlockBtn.style.display = "none";
+    } else if (unlockedRole === "BOSS") {
+      bannerText.innerHTML = `Mod aktif: <strong>Bos</strong> — Boleh luluskan laporan yang telah disahkan FS (FS_VERIFIED → BOSS_APPROVED).`;
+      lockBtn.style.display = "inline-flex";
+      unlockBtn.style.display = "none";
+    } else {
+      bannerText.innerHTML = `Mod semasa: <strong>Tontonan Awam</strong>. Pilih Mod FS atau Mod Bos untuk pengesahan/kelulusan ber-PIN.`;
+      lockBtn.style.display = "none";
+      unlockBtn.style.display = "inline-flex";
+    }
+  }
+
+  function toggleTargetForm() {
+    if (unlockedRole !== "FS") {
+      verifyPin("FS");
+      if (unlockedRole !== "FS") return;
+    }
+    const box = document.getElementById("targetFormBox");
+    const isHidden = box.style.display === "none";
+    if (isHidden) loadTargetsIntoForm();
+    box.style.display = isHidden ? "block" : "none";
+  }
+
+  function loadTargetsIntoForm() {
+    const t = getActiveTargets();
+    document.getElementById("fsMonth").value = t.month || "";
+    document.getElementById("fsBjr").value = t.bjr || "";
+    BASE_PERINGKAT_KEYS.forEach(k => {
+      const lv = (t.levels && t.levels[k]) || {};
+      document.getElementById("t_yr_" + k).value = lv.yr ?? "";
+      document.getElementById("t_mo_" + k).value = lv.mo ?? "";
+      document.getElementById("t_dy_" + k).value = lv.dy ?? "";
+    });
+  }
+
+  async function saveFsTargets() {
+    if (unlockedRole !== "FS") {
+      alert("Akses PIN FS diperlukan untuk menyimpan target.");
+      return;
+    }
+    const data = {
+      month: document.getElementById("fsMonth").value,
+      bjr: Number(document.getElementById("fsBjr").value || 0),
+      levels: {}
+    };
+    BASE_PERINGKAT_KEYS.forEach(k => {
+      data.levels[k] = {
+        yr: Number(document.getElementById("t_yr_" + k).value || 0),
+        mo: Number(document.getElementById("t_mo_" + k).value || 0),
+        dy: Number(document.getElementById("t_dy_" + k).value || 0)
+      };
+    });
+    saveJson(KEY_TARGETS, data);
+    cloudTargets = data;
+    if (isFirebaseConfigured && db) {
+      await setDoc(doc(db, "einterval_settings", "fs_targets"), data);
+    }
+    document.getElementById("targetFormBox").style.display = "none";
+    renderDashboard();
+    alert("Target FS berjaya disimpan & diselaraskan.");
+  }
+
+  function statusBadgeHtml(st) {
+    if (st === "BOSS_APPROVED") return `<span class="status-pill st-boss-approved">Diluluskan Bos</span>`;
+    if (st === "FS_VERIFIED") return `<span class="status-pill st-fs-verified">Disahkan FS</span>`;
+    return `<span class="status-pill st-pending">Menunggu FS</span>`;
+  }
+
+  function renderApprovalQueue() {
+    const reports = getActiveReports();
+    const pendingCount = reports.filter(r => r.status === "PENDING").length;
+    const fsCount = reports.filter(r => r.status === "FS_VERIFIED").length;
+    const bossCount = reports.filter(r => r.status === "BOSS_APPROVED").length;
+
+    document.getElementById("approvalSummaryBar").textContent =
+      `Jumlah Laporan: ${reports.length} | Menunggu FS: ${pendingCount} | Disahkan FS: ${fsCount} | Diluluskan Bos: ${bossCount}`;
+
+    const container = document.getElementById("approvalQueueList");
+    if (!reports.length) {
+      container.innerHTML = `<p style="font-size:12px; color:var(--text-muted);">Belum ada laporan dihantar oleh mandur.</p>`;
+      return;
+    }
+
+    const typeLabel = { harvest: "Penuaian", fert: "Pembajaan", weed: "Merumput" };
+
+    container.innerHTML = reports.slice(0, 10).map(r => {
+      const detail = r.type === "harvest"
+        ? `Tandan: <strong>${r.tandan}</strong> | Pekerja: ${r.pekerja} | Backlog: ${r.backlog || "-"}`
+        : r.type === "fert"
+          ? `${r.pusingan} | Beg: <strong>${r.beg}</strong> | Kualiti: ${r.kualiti} | Pekerja: ${r.pekerja}`
+          : `${r.pusingan} | Pekerja: ${r.pekerja}`;
+
+      let actionButtons = "";
+      if (r.status === "PENDING" && unlockedRole === "FS") {
+        actionButtons = `
+          <input type="text" id="note_${r.id}" placeholder="Catatan pengesahan FS..." value="${r.fsNote || ""}" />
+          <button class="btn btn-verify btn-sm" onclick="fsVerifyReport('${r.id}')">✓ Sahkan (FS)</button>
+        `;
+      } else if (r.status === "FS_VERIFIED" && unlockedRole === "BOSS") {
+        actionButtons = `
+          <input type="text" id="note_${r.id}" placeholder="Catatan kelulusan Bos..." value="${r.bossNote || ""}" />
+          <button class="btn btn-approve btn-sm" onclick="bossApproveReport('${r.id}')">✓ Luluskan (Bos)</button>
+        `;
+      }
+
+      const notesDisplay = [
+        r.fsNote ? `Catatan FS: ${r.fsNote}` : "",
+        r.bossNote ? `Catatan Bos: ${r.bossNote}` : ""
+      ].filter(Boolean).join(" • ");
+
+      return `
+        <div class="approval-item">
+          <div class="approval-head">
+            <div>
+              <strong>${typeLabel[r.type]}</strong> • ${r.peringkat} • ${r.mandur} <span style="color:var(--text-muted); font-size:11px;">(${r.date})</span>
+            </div>
+            ${statusBadgeHtml(r.status)}
+          </div>
+          <div class="approval-meta">
+            Kumpulan: <strong>${r.kumpulan}</strong> | ${detail}
+            ${r.mapImg ? `<br/><img src="${r.mapImg}" class="thumb-map" alt="Peta" onclick="window.open(this.src)" />` : ""}
+            ${notesDisplay ? `<br/><span style="color:#1e40af; font-size:11px;">${notesDisplay}</span>` : ""}
+          </div>
+          ${actionButtons ? `<div class="approval-note-row">${actionButtons}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function fsVerifyReport(id) {
+    if (unlockedRole !== "FS") return alert("Sila buka Mod FS dengan PIN dahulu.");
+    const noteEl = document.getElementById("note_" + id);
+    const fsNote = noteEl ? noteEl.value.trim() : "";
+
+    if (isFirebaseConfigured && db) {
+      await updateDoc(doc(db, "einterval_reports", id), { status: "FS_VERIFIED", fsNote });
+      return;
+    }
+
+    const reports = getActiveReports();
+    const item = reports.find(r => r.id === id);
+    if (!item) return;
+    item.status = "FS_VERIFIED";
+    item.fsNote = fsNote;
+    saveJson(KEY_REPORTS, reports);
+    renderApprovalQueue();
+  }
+
+  async function bossApproveReport(id) {
+    if (unlockedRole !== "BOSS") return alert("Sila buka Mod Bos dengan PIN dahulu.");
+    const noteEl = document.getElementById("note_" + id);
+    const bossNote = noteEl ? noteEl.value.trim() : "";
+
+    const reports = getActiveReports();
+    const item = reports.find(r => r.id === id);
+    if (!item) return;
+    if (item.status !== "FS_VERIFIED") return alert("Laporan mesti disahkan oleh FS terlebih dahulu.");
+
+    if (isFirebaseConfigured && db) {
+      await updateDoc(doc(db, "einterval_reports", id), { status: "BOSS_APPROVED", bossNote });
+      return;
+    }
+
+    item.status = "BOSS_APPROVED";
+    item.bossNote = bossNote;
+    saveJson(KEY_REPORTS, reports);
+    renderApprovalQueue();
+  }
+
+  function normalizeBaseKey(peringkatStr) {
+    if (!peringkatStr) return "P1";
+    if (peringkatStr.startsWith("Peringkat 1")) return "P1";
+    if (peringkatStr.startsWith("Peringkat 2")) return "P2";
+    if (peringkatStr.startsWith("Peringkat 3")) return "P3";
+    if (peringkatStr.includes("02F")) return "02F";
+    return "P1";
+  }
+
+  function renderDashboard() {
+    renderApprovalQueue();
+
+    const targets = getActiveTargets();
+    const reports = getActiveReports();
+    const bjrKg = Number(targets.bjr || 0);
+    const filterDate = document.getElementById("dashFilterDate").value;
+    const activeMonth = targets.month || (filterDate ? filterDate.slice(0, 7) : new Date().toISOString().slice(0, 7));
+
+    const tbody = document.getElementById("dashboardTableBody");
+    tbody.innerHTML = BASE_PERINGKAT_KEYS.map(key => {
+      const meta = BASE_PERINGKAT_LABELS[key];
+      const lvTarget = (targets.levels && targets.levels[key]) || { yr: 0, mo: 0, dy: 0 };
+
+      const hReports = reports.filter(r => r.type === "harvest" && normalizeBaseKey(r.peringkat) === key);
+      const dayReports = filterDate ? hReports.filter(r => r.date === filterDate) : hReports;
+      const monthReports = hReports.filter(r => (r.date || "").startsWith(activeMonth));
+
+      const dayTandan = dayReports.reduce((s, r) => s + Number(r.tandan || 0), 0);
+      const monthTandan = monthReports.reduce((s, r) => s + Number(r.tandan || 0), 0);
+
+      const dayMt = bjrKg > 0 ? (dayTandan * bjrKg) / 1000 : 0;
+      const monthMt = bjrKg > 0 ? (monthTandan * bjrKg) / 1000 : 0;
+      const monthTonPerHa = meta.harvestHa > 0 ? monthMt / meta.harvestHa : 0;
+
+      const targetMo = Number(lvTarget.mo || 0);
+      const targetDy = Number(lvTarget.dy || 0);
+      const targetYr = Number(lvTarget.yr || 0);
+      const pctMo = targetMo > 0 ? Math.min(999, (monthTonPerHa / targetMo) * 100) : 0;
+
+      return `
+        <tr>
+          <td>
+            <strong>${meta.name}</strong> (${meta.harvestHa.toFixed(2)} Ha)<br/>
+            <span style="font-size:11px; color:var(--text-muted);">${meta.mandur}</span>
+          </td>
+          <td class="num">0.00 / ${targetYr.toFixed(2)}</td>
+          <td class="num">${monthTonPerHa.toFixed(2)} / ${targetMo.toFixed(2)}</td>
+          <td class="num">${dayMt.toFixed(2)} / ${targetDy.toFixed(2)}</td>
+          <td class="num"><strong>${monthMt.toFixed(2)}</strong></td>
+          <td class="num">
+            ${pctMo.toFixed(1)}%
+            <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, pctMo)}%;"></div></div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    const fertList = reports.filter(r => r.type === "fert");
+    const weedList = reports.filter(r => r.type === "weed");
+    const totalBeg = fertList.reduce((s, r) => s + Number(r.beg || 0), 0);
+    const latestFert = fertList[0];
+    const latestWeed = weedList[0];
+
+    document.getElementById("opsSummaryCards").innerHTML = `
+      <div class="info-pill" style="margin-top:0; border-style:solid; border-color:var(--fert-accent);">
+        <strong>🧪 Pembajaan</strong><br/>
+        Jumlah Rekod: <strong>${fertList.length}</strong> | Jumlah Beg Ditabur: <strong>${totalBeg}</strong><br/>
+        ${latestFert ? `Terkini: ${latestFert.peringkat} (${latestFert.pusingan}) — Kualiti: <strong>${latestFert.kualiti}</strong>` : "Belum ada rekod pembajaan."}
+      </div>
+      <div class="info-pill" style="margin-top:0; border-style:solid; border-color:var(--weed-accent);">
+        <strong>🌿 Merumput</strong><br/>
+        Jumlah Rekod: <strong>${weedList.length}</strong><br/>
+        ${latestWeed ? `Terkini: ${latestWeed.peringkat} (${latestWeed.pusingan}) — Pekerja: <strong>${latestWeed.pekerja}</strong>` : "Belum ada rekod merumput."}
+      </div>
+    `;
+  }
+
+  function renderSummary() {
+    const reports = getActiveReports();
+    const pFilter = document.getElementById("sumPeringkat").value;
+    const kFilter = document.getElementById("sumKerja").value;
+
+    const filtered = reports.filter(r => {
+      const matchP = (pFilter === "ALL") || (r.peringkat === pFilter) || (normalizeBaseKey(r.peringkat) === normalizeBaseKey(pFilter) && pFilter.length <= 11);
+      const matchK = (kFilter === "ALL") || (r.type === kFilter);
+      return matchP && matchK;
+    });
+
+    const container = document.getElementById("summaryGroupsContainer");
+    if (!filtered.length) {
+      container.innerHTML = `<div class="card"><p style="font-size:12px; color:var(--text-muted); margin:0;">Tiada data rumusan untuk tapisan yang dipilih.</p></div>`;
+      return;
+    }
+
+    const typeName = { harvest: "Penuaian", fert: "Pembajaan", weed: "Merumput" };
+    const grouped = {};
+
+    filtered.forEach(r => {
+      const key = `${r.peringkat} | ${typeName[r.type]} | ${r.kumpulan}`;
+      if (!grouped[key]) {
+        grouped[key] = {
+          peringkat: r.peringkat,
+          kerja: typeName[r.type],
+          kumpulan: r.kumpulan,
+          count: 0,
+          pekerja: 0,
+          tandan: 0,
+          beg: 0,
+          rows: []
+        };
+      }
+      grouped[key].count += 1;
+      grouped[key].pekerja += Number(r.pekerja || 0);
+      grouped[key].tandan += Number(r.tandan || 0);
+      grouped[key].beg += Number(r.beg || 0);
+      grouped[key].rows.push(r);
+    });
+
+    container.innerHTML = Object.values(grouped).map(g => `
+      <div class="card">
+        <div class="card-title">
+          <span>${g.peringkat} — ${g.kerja} (${g.kumpulan})</span>
+          <span class="work-badge">${g.count} Laporan</span>
+        </div>
+        <p style="font-size:12px; margin:0 0 10px;">
+          Jumlah Pekerja: <strong>${g.pekerja}</strong>
+          ${g.kerja === "Penuaian" ? ` | Jumlah Tandan: <strong>${g.tandan}</strong>` : ""}
+          ${g.kerja === "Pembajaan" ? ` | Jumlah Beg: <strong>${g.beg}</strong>` : ""}
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarikh</th>
+                <th>Mandur</th>
+                <th>Butiran</th>
+                <th>Catatan</th>
+                <th>Peta</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${g.rows.map(item => {
+                const info = item.type === "harvest"
+                  ? `Hari: ${item.hari || "-"} | Tandan: ${item.tandan} | Backlog: ${item.backlog || "-"}`
+                  : item.type === "fert"
+                    ? `${item.pusingan} | Beg: ${item.beg} | Kualiti: ${item.kualiti}`
+                    : `${item.pusingan} | Pekerja: ${item.pekerja}`;
+                return `
+                  <tr>
+                    <td>${item.date}</td>
+                    <td>${item.mandur}</td>
+                    <td>${info}</td>
+                    <td>${item.catatan || "-"}</td>
+                    <td>${item.mapImg ? `<img src="${item.mapImg}" class="thumb-map" alt="Peta" />` : "-"}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // Dedahkan fungsi ke ruang lingkup global untuk atribut onclick/onchange HTML
+  Object.assign(window, {
+    switchTab,
+    selectWorkType,
+    updatePeringkatOptions,
+    updateKumpulanOptions,
+    previewImage,
+    handleReportSubmit,
+    sendSingleDraft,
+    syncAllDrafts,
+    deleteDraft,
+    handleRoleChange,
+    promptPinForCurrentOrSelect,
+    lockPrivilegedRole,
+    toggleTargetForm,
+    saveFsTargets,
+    fsVerifyReport,
+    bossApproveReport,
+    renderDashboard,
+    renderSummary
+  });
+
+  // Inisialisasi awal halaman
+  (function init() {
+    const today = new Date().toISOString().slice(0, 10);
+    document.getElementById("reportDate").value = today;
+    document.getElementById("dashFilterDate").value = today;
+    cloudReports = loadJson(KEY_REPORTS, []);
+    updateNetworkBadge();
+    window.addEventListener("online", updateNetworkBadge);
+    window.addEventListener("offline", updateNetworkBadge);
+    updatePeringkatOptions();
+    updateDraftCount();
+    refreshRoleBanner();
+    renderDashboard();
+    renderDrafts();
+    renderSummary();
+    startFirestoreListeners();
+  })();
+</script>
+</body>
+</html>
